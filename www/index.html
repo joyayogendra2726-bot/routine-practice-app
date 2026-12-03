@@ -806,7 +806,12 @@
       else { greet.innerHTML = `Routine <span class="text-teal-600">Practice</span>`; sub.textContent = 'Daily Momentum'; }
     }
 
-    function switchTab(tab) {
+    const tabHistory = ['habits'];
+    function switchTab(tab, fromBack = false) {
+      if (!fromBack && state.activeTab !== tab) {
+        tabHistory.push(tab);
+        if (tabHistory.length > 15) tabHistory.shift();
+      }
       state.activeTab = tab;
       document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
       document.getElementById(`tab-${tab}`).classList.remove('hidden');
@@ -1728,6 +1733,85 @@
         }
         showToast('Ready for Play Store SKU: ' + item.sku);
       });
+
+      // Smart Step-by-Step Back Navigation (Prevents Accidental Exit)
+      let lastBackPress = 0;
+      const MODAL_IDS = [
+        'sopModal', 'themeModal', 'timerModal', 'shieldModal', 'journalModal',
+        'pinSetupModal', 'reminderModal', 'generalModal', 'backupModal',
+        'reorderModal', 'infoModal', 'calendarModal', 'habitModal'
+      ];
+      function handleSmartBack() {
+        // 1. Close any open modal first
+        for (const id of MODAL_IDS) {
+          const el = document.getElementById(id);
+          if (el && !el.classList.contains('hidden')) {
+            if (id === 'timerModal' && timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+            el.classList.add('hidden');
+            return true;
+          }
+        }
+        // 2. Handle Onboarding steps
+        const ob = document.getElementById('onboardingScreen');
+        if (ob && !ob.classList.contains('hidden')) {
+          if (state.onboardStep === 2) { openOnboarding(1); return true; }
+          ob.classList.add('hidden');
+          return true;
+        }
+        // 3. Step back through Tab History
+        if (tabHistory.length > 1) {
+          tabHistory.pop();
+          const prev = tabHistory[tabHistory.length - 1] || 'habits';
+          switchTab(prev, true);
+          return true;
+        }
+        if (state.activeTab !== 'habits') {
+          switchTab('habits', true);
+          return true;
+        }
+        // 4. Clear active filters on Today screen before exiting
+        if (state.showArchived || state.categoryFilter !== 'All' || state.timeFilter !== 'All' || state.search) {
+          state.showArchived = false; state.categoryFilter = 'All'; state.timeFilter = 'All'; state.search = '';
+          document.getElementById('searchHabitInput').value = '';
+          document.getElementById('toggleArchiveFilterBtn').textContent = '📦 Active';
+          renderAll();
+          return true;
+        }
+        // 5. Double-press Back on Today screen to exit
+        const now = Date.now();
+        if (now - lastBackPress < 2000) {
+          try {
+            if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) {
+              window.Capacitor.Plugins.App.exitApp();
+            }
+          } catch (_) {}
+          return false;
+        }
+        lastBackPress = now;
+        showToast('Press Back again to exit');
+        return true;
+      }
+
+      // Bind native Android hardware back button via Capacitor App plugin
+      function bindNativeBack() {
+        try {
+          const CapApp = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App;
+          if (CapApp && CapApp.addListener) {
+            CapApp.addListener('backButton', () => { handleSmartBack(); });
+          }
+        } catch (_) {}
+      }
+      document.addEventListener('deviceready', bindNativeBack, false);
+      setTimeout(bindNativeBack, 1000);
+
+      // Also support browser/WebView history back
+      try {
+        history.pushState({ rpGuard: 1 }, '');
+        window.addEventListener('popstate', () => {
+          if (handleSmartBack()) history.pushState({ rpGuard: 1 }, '');
+        });
+      } catch (_) {}
+
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
