@@ -304,6 +304,10 @@
       <div class="space-y-1.5">
         <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1">Help</p>
         <div class="theme-card bg-white border border-slate-200 rounded-3xl overflow-hidden divide-y divide-slate-100 shadow-sm">
+          <button id="setSopGuideBtn" type="button" class="w-full px-4 py-3.5 flex items-center justify-between text-sm font-semibold">
+            <span class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">📖</span><span>App User Guide (SOP)</span></span>
+            <span class="text-xs text-slate-400">English ›</span>
+          </button>
           <button id="replayOnboardBtn" type="button" class="w-full px-4 py-3.5 flex items-center justify-between text-sm font-semibold">
             <span class="flex items-center gap-3"><span class="w-8 h-8 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center">⛵</span><span>Show Onboarding</span></span>
             <span class="text-xs text-slate-400">›</span>
@@ -463,7 +467,53 @@
     </div>
   </div>
 
-    <!-- Display Theme Picker Modal -->
+    <!-- Full English App User Guide (SOP) Modal -->
+  <div id="sopModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="theme-card bg-white rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col shadow-2xl pop-in overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-200/40 flex items-center justify-between shrink-0">
+        <div>
+          <h2 class="text-lg font-extrabold">Routine Practice — User Guide (SOP) 📖</h2>
+          <p class="text-[11px] text-slate-400 font-semibold">Complete Step-by-Step Operating Manual</p>
+        </div>
+        <button id="closeSopBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4 text-xs leading-relaxed">
+        <div class="p-3 rounded-2xl bg-teal-500/10 border border-teal-500/30 space-y-1">
+          <p class="font-extrabold text-teal-600 text-sm">1. Creating Habits &amp; Templates</p>
+          <p>• Tap <b>+ New</b> on the top-right to add a habit (up to 3 free active habits, unlimited in Plus).</p>
+          <p>• Use <b>1-Tap Quick Templates</b> (6AM Wake, Workout, Study 30m, Quit Reels) or customize your own.</p>
+          <p>• Choose <b>Build Habit</b> (daily positive actions) or <b>Quit Bad Habit</b> (tracks clean days automatically).</p>
+          <p>• Set <b>Routine Time</b> (Morning, Afternoon, Evening) and <b>Daily Target</b> (1 for single check, or 2–50 for counters like 8 glasses of water).</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-1">
+          <p class="font-extrabold text-emerald-600 text-sm">2. Daily Check-Ins, XP &amp; Mood</p>
+          <p>• Tap <b>Check</b> (or <b>+1</b> for counter habits) to complete today's goal and earn <b>+10 XP</b>.</p>
+          <p>• Completing all active habits in a day triggers a celebration and awards <b>+25 Bonus XP</b>.</p>
+          <p>• Log your daily <b>Mood</b> (🔥 😊 😐 😴) and tap <b>✍️ Note</b> to record a quick daily reflection.</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/30 space-y-1">
+          <p class="font-extrabold text-sky-600 text-sm">3. Focus Timer &amp; Streak Shields</p>
+          <p>• Tap <b>⏱️ Focus</b> on any habit card to run a 5, 15, 25, or 45-minute session. Finishing automatically marks the habit done and gives <b>+15 XP</b>.</p>
+          <p>• Tap <b>❄️</b> in the top bar (or Settings) to buy <b>Streak Shields</b> using <b>150 XP</b>.</p>
+          <p>• Open <b>📅 History</b> on any habit to edit past missed days or apply a Shield (Rest Day) so your streak stays unbroken. Future dates are locked.</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1">
+          <p class="font-extrabold text-amber-600 text-sm">4. Insights, Challenges &amp; Sharing</p>
+          <p>• Open the <b>📊 Insights</b> tab to view Best Streak, 7-Day Activity Bar Chart, All-Habits 84-Day Heatmap, and 6 Milestone Trophy Badges.</p>
+          <p>• Join <b>21-Day &amp; 30-Day Challenges</b> and download an official <b>PNG Certificate</b> upon completion.</p>
+          <p>• Tap <b>📤 Share</b> on any habit card to save a 84-day streak image, or export a <b>CSV Excel Report</b> (Plus).</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/30 space-y-1">
+          <p class="font-extrabold text-purple-600 text-sm">5. Themes, Alarms, PIN &amp; Backup</p>
+          <p>• Go to <b>⚙️ Settings → Theme</b> to switch between 5 display colors (Mint Light, Midnight Dark, Ocean Blue, Sunset Warm, Royal Plum).</p>
+          <p>• Set <b>Daily Check-In Reminders</b> for background notifications even when the app is closed.</p>
+          <p>• Enable <b>4-Digit App PIN Lock</b> for privacy and use <b>Backup &amp; Restore (JSON)</b> before changing phones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Display Theme Picker Modal -->
   <div id="themeModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="theme-card bg-white rounded-3xl max-w-sm w-full p-6 space-y-3.5 shadow-2xl pop-in">
       <div class="flex items-center justify-between"><h2 class="text-lg font-extrabold">Display Color Theme 🎨</h2><button id="closeThemeModalBtn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button></div>
@@ -1392,6 +1442,8 @@
         document.getElementById('themeModal').classList.add('hidden');
         showToast('🎨 Theme updated!');
       }));
+      document.getElementById('setSopGuideBtn').addEventListener('click', () => document.getElementById('sopModal').classList.remove('hidden'));
+      document.getElementById('closeSopBtn').addEventListener('click', () => document.getElementById('sopModal').classList.add('hidden'));
       document.getElementById('replayOnboardBtn').addEventListener('click', () => openOnboarding(1));
       document.getElementById('searchHabitInput').addEventListener('input', e => { state.search = e.target.value; renderAll(); });
       document.getElementById('toggleArchiveFilterBtn').addEventListener('click', e => { state.showArchived = !state.showArchived; e.currentTarget.textContent = state.showArchived ? '📦 Archived' : '📦 Active'; renderAll(); });
