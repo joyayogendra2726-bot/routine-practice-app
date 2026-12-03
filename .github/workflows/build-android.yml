@@ -34,13 +34,19 @@ jobs:
           fi
           npx cap sync android
 
-      - name: Configure SDK 36, Version & App Icon
+      - name: Configure SDK 36, Version, Permissions & App Icon
         run: |
           sed -i 's/compileSdkVersion = .*/compileSdkVersion = 36/g' android/variables.gradle
           sed -i 's/targetSdkVersion = .*/targetSdkVersion = 36/g' android/variables.gradle
           sed -i 's/minSdkVersion = .*/minSdkVersion = 24/g' android/variables.gradle
           sed -i 's/versionCode 1/versionCode 3/g' android/app/build.gradle
+          sed -i 's/versionName "1.0"/versionName "3.2.0"/g' android/app/build.gradle
           echo "android.suppressUnsupportedCompileSdk=36" >> android/gradle.properties
+
+          MANIFEST="android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "POST_NOTIFICATIONS" "$MANIFEST"; then
+            sed -i 's|<application|<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <application|' "$MANIFEST"
+          fi
 
           if [ -f "icon-512.png" ]; then
             rm -rf android/app/src/main/res/mipmap-anydpi-v26
