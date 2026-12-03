@@ -1,12 +1,12 @@
 {
   "name": "routine-practice",
   "version": "3.2.0",
-  "description": "Routine Practice \u2014 Daily Habit & Momentum Tracker",
+  "description": "Routine Practice — Daily Habit & Momentum Tracker",
   "dependencies": {
     "@capacitor/core": "^6.1.0",
     "@capacitor/android": "^6.1.0",
-    "@capacitor/app": "^6.1.0",
-    "@capacitor/local-notifications": "^6.1.0",
+    "@capacitor/app": "^6.0.0",
+    "@capacitor/local-notifications": "^6.0.0",
     "cordova-plugin-purchase": "^13.11.1"
   },
   "devDependencies": {
