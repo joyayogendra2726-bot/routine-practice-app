@@ -1230,8 +1230,8 @@
       filtered.forEach(habit => {
         const isQuit = habit.type === 'quit';
         const slippedToday = habit.logs[todayKey] === 'slip';
-        const doneToday = isHabitDoneOn(habit, todayKey) && !shieldedToday;
         const shieldedToday = habit.logs[todayKey] === 'freeze';
+        const doneToday = isHabitDoneOn(habit, todayKey) && !shieldedToday;
         const streak = computeStreak(habit.logs, habit), total = Object.values(habit.logs).filter(v => v === true).length;
         const wkDone = getWeeklyCount(habit), wkGoal = habit.weeklyGoal || 7;
         const cueTxt = habit.cue ? ` • ${habit.cue}` : '';
@@ -1391,15 +1391,18 @@
     }
 
     function initApp() {
-      applyTheme(); updateHeader(); updateSettingsLabels(); renderAll(); renderPickers(); switchTab('habits'); startAlarmWatcher();
-      document.getElementById('dailyQuoteText').textContent = QUOTES[new Date().getDate() % QUOTES.length];
-      document.getElementById('reminderTimeInput').value = state.reminderTime;
-
       setTimeout(() => {
-        document.getElementById('splashScreen').classList.add('fade-out');
+        const sp = document.getElementById('splashScreen');
+        if (sp) sp.classList.add('fade-out');
         if (state.appPin) document.getElementById('pinLockScreen').classList.remove('hidden');
         else if (!state.onboarded) openOnboarding(1);
       }, 900);
+
+      try {
+        applyTheme(); updateHeader(); updateSettingsLabels(); renderAll(); renderPickers(); switchTab('habits'); startAlarmWatcher();
+        document.getElementById('dailyQuoteText').textContent = QUOTES[new Date().getDate() % QUOTES.length];
+        document.getElementById('reminderTimeInput').value = state.reminderTime;
+      } catch (e) { console.error(e); }
 
       // PIN Lock Handler
       let enteredPin = '';
