@@ -143,6 +143,27 @@
         <p id="dailyQuoteText" class="text-xs text-teal-50 italic">"Small daily improvements lead to stunning results."</p>
       </div>
 
+      <!-- Scenario Profile + 7-Day Week Strip -->
+      <div class="theme-card bg-white border border-slate-200 rounded-2xl p-3 space-y-2.5 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[11px] font-bold text-slate-400">Mode:</span>
+            <select id="profileSelect" class="theme-input rounded-lg border border-slate-200 bg-slate-50 px-2 py-1 text-xs font-extrabold focus:outline-none">
+              <option value="Normal">⚡ Normal</option>
+              <option value="Vacation">🌴 Vacation</option>
+              <option value="Low Energy">🔋 Low Energy</option>
+              <option value="Exam Week">📝 Exam Week</option>
+              <option value="Night Shift">🌙 Night Shift</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-1 bg-slate-100/80 p-1 rounded-xl text-slate-700">
+            <button type="button" id="subTabDailyBtn" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-extrabold">☀️ Daily</button>
+            <button type="button" id="subTabTodoBtn" class="px-2.5 py-1 rounded-lg text-slate-600 text-[11px] font-extrabold">☑️ To-Dos (<span id="todoCountBadge">0</span>)</button>
+          </div>
+        </div>
+        <div id="weekStripBar" class="grid grid-cols-7 gap-1"></div>
+      </div>
+
       <!-- Daily Mood & Quick Reflection -->
       <div class="theme-card bg-white border border-slate-200 rounded-2xl px-3 py-2.5 flex items-center justify-between gap-1.5 shadow-sm overflow-hidden">
         <div class="flex items-center gap-1 min-w-0" id="moodBar">
@@ -168,6 +189,19 @@
       <div id="timeFilterBar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
       <div id="habitsContainer" class="space-y-3.5"></div>
+      <div id="todosSection" class="hidden space-y-3">
+        <div class="theme-card bg-white border border-slate-200 rounded-2xl p-3 flex items-center gap-2 shadow-sm">
+          <input id="todoTitleInput" type="text" maxlength="50" placeholder="Add a quick to-do (e.g., Pay bill, Call client)..." class="theme-input flex-1 rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs font-semibold focus:outline-none focus:border-teal-600" />
+          <select id="todoCatSelect" class="theme-input rounded-xl bg-slate-50 border border-slate-200 px-2 py-2 text-[11px] font-bold">
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Workout">Workout</option>
+            <option value="Chores">Chores</option>
+          </select>
+          <button id="addTodoBtn" type="button" class="px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold shrink-0">+ Add</button>
+        </div>
+        <div id="todosList" class="space-y-2"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 2: INSIGHTS ==================== -->
@@ -193,7 +227,37 @@
         <div id="badgesGrid" class="grid grid-cols-3 gap-2"></div>
       </div>
 
-            <!-- 21-Day & 30-Day Challenges -->
+            <!-- Weekly Matrix Overview -->
+      <div class="theme-card bg-white border border-slate-200 rounded-3xl p-5 space-y-3 shadow-sm">
+        <h2 class="text-base font-extrabold">Weekly Habit Matrix 📋</h2>
+        <div id="weeklyMatrixBox" class="space-y-2 text-xs"></div>
+      </div>
+
+      <!-- Life Trackers: Weight, Spending & Sleep -->
+      <div class="theme-card bg-white border border-slate-200 rounded-3xl p-5 space-y-3 shadow-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold">Life Trackers (Today) 📌</h2>
+          <span class="text-[10px] font-bold text-slate-400">Weight • Spend • Sleep</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div class="p-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-1">
+            <label class="text-[10px] font-bold text-amber-600 uppercase">Weight (kg)</label>
+            <input id="trkWeightInput" type="number" step="0.1" placeholder="68.5" class="theme-input w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold" />
+          </div>
+          <div class="p-2.5 rounded-2xl bg-rose-500/10 border border-rose-500/20 space-y-1">
+            <label class="text-[10px] font-bold text-rose-600 uppercase">Spent (₹)</label>
+            <input id="trkSpendInput" type="number" step="1" placeholder="450" class="theme-input w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold" />
+          </div>
+          <div class="p-2.5 rounded-2xl bg-sky-500/10 border border-sky-500/20 space-y-1">
+            <label class="text-[10px] font-bold text-sky-600 uppercase">Sleep (hrs)</label>
+            <input id="trkSleepInput" type="number" step="0.5" placeholder="7.5" class="theme-input w-full rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-bold" />
+          </div>
+        </div>
+        <button id="saveTrackersBtn" type="button" class="w-full py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">Save Today's Metrics</button>
+        <div id="trackersHistoryList" class="space-y-1.5 text-[11px]"></div>
+      </div>
+
+      <!-- 21-Day & 30-Day Challenges -->
       <div class="theme-card bg-white border border-slate-200 rounded-3xl p-5 space-y-3 shadow-sm">
         <div class="flex items-center justify-between">
           <h2 class="text-base font-extrabold">21 &amp; 30-Day Challenges 🎯</h2>
@@ -340,7 +404,7 @@
             <span class="text-xs text-slate-400">›</span>
           </button>
         </div>
-        <p class="text-center text-[11px] text-slate-400 pt-2">Routine Practice 3.2 (Build 320)</p>
+        <p class="text-center text-[11px] text-slate-400 pt-2">Routine Practice 4.0 (Build 400)</p>
       </div>
     </section>
   </main>
@@ -509,6 +573,13 @@
           <p>• Set <b>Daily Check-In Reminders</b> for background notifications even when the app is closed.</p>
           <p>• Enable <b>4-Digit App PIN Lock</b> for privacy and use <b>Backup &amp; Restore (JSON)</b> before changing phones.</p>
         </div>
+        <div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-1">
+          <p class="font-extrabold text-rose-600 text-sm">6. To-Dos, Swap Habits, Profiles &amp; Trackers</p>
+          <p>• Switch between <b>☀️ Daily</b> and <b>☑️ To-Dos</b> on the Today tab to manage one-off tasks alongside daily habits.</p>
+          <p>• Tap <b>🔄 Swap</b> on any habit card on busy days to complete its <b>Substitute Habit</b> without breaking your streak.</p>
+          <p>• Use the <b>Mode</b> dropdown (Normal, Vacation, Low Energy, Exam Week, Night Shift) and the <b>7-Day Week Strip</b> to jump to any day this week.</p>
+          <p>• Log daily <b>Weight, Spending &amp; Sleep</b> and check the <b>Weekly Habit Matrix</b> inside the Insights tab.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -575,6 +646,10 @@
       <div class="grid grid-cols-2 gap-2">
         <div class="space-y-1"><label for="habitCueInput" class="block text-[11px] font-bold text-slate-500 uppercase">Cue (When?)</label><input id="habitCueInput" type="text" maxlength="32" placeholder="After morning tea" class="theme-input w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-teal-600" /></div>
         <div class="space-y-1"><label for="habitNoteInput" class="block text-[11px] font-bold text-slate-500 uppercase">Note (Optional)</label><input id="habitNoteInput" type="text" maxlength="40" placeholder="Keep it simple" class="theme-input w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-teal-600" /></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="space-y-1"><label for="habitSwapInput" class="block text-[11px] font-bold text-slate-500 uppercase">Substitute (Off Day)</label><input id="habitSwapInput" type="text" maxlength="32" placeholder="e.g., 15m Home Workout" class="theme-input w-full rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-xs focus:outline-none focus:border-teal-600" /></div>
+        <div class="space-y-1"><label for="habitProfileSelect" class="block text-[11px] font-bold text-slate-500 uppercase">Scenario Profile</label><select id="habitProfileSelect" class="theme-input w-full rounded-xl bg-slate-50 border border-slate-200 px-2.5 py-2 text-xs font-bold"><option value="All">All Modes</option><option value="Normal">Normal</option><option value="Vacation">Vacation</option><option value="Low Energy">Low Energy</option><option value="Exam Week">Exam Week</option><option value="Night Shift">Night Shift</option></select></div>
       </div>
       <div class="grid grid-cols-2 gap-2.5">
         <div class="space-y-1">
@@ -676,14 +751,14 @@
     }
 
     const state = {
-      habits: [], search: '', categoryFilter: 'All', timeFilter: 'All', showArchived: false, theme: 'light', onboardStep: 1,
+      habits: [], search: '', categoryFilter: 'All', timeFilter: 'All', subTab: 'daily', activeProfile: 'Normal', selectedDateKey: formatDateISO(new Date()), showArchived: false, theme: 'light', onboardStep: 1,
       onboarded: false, userName: '', userFocus: 'Health & Fitness',
       alarmOn: false, reminderTime: '08:00', soundOn: true, compactGrid: false,
       isPro: false, selectedPlan: 'annual', newIcon: ICONS[0], newColor: COLORS[0].hex, newHabitType: 'build', activeTab: 'habits',
       calHabitId: null, calYear: new Date().getFullYear(), calMonth: new Date().getMonth(), calShieldMode: false,
       lastAlarmMinute: '', editHabitId: null,
       shields: 1, spentXp: 0, bonusXp: 0, timerSessions: 0,
-      journal: {}, appPin: '', challenges: {}
+      journal: {}, appPin: '', challenges: {}, todos: [], trackers: {}
     };
     try {
       const s = JSON.parse(localStorage.getItem('routinepractice_v6_state') || '{}');
@@ -702,6 +777,9 @@
       if (s.journal && typeof s.journal === 'object') state.journal = s.journal;
       if (s.appPin) state.appPin = s.appPin;
       if (s.challenges && typeof s.challenges === 'object') state.challenges = s.challenges;
+      if (Array.isArray(s.todos)) state.todos = s.todos;
+      if (s.trackers && typeof s.trackers === 'object') state.trackers = s.trackers;
+      if (s.activeProfile) state.activeProfile = s.activeProfile;
     } catch (_) {}
     if (state.habits.length === 0) state.habits = buildStarterHabits();
 
@@ -712,7 +790,7 @@
           userName: state.userName, userFocus: state.userFocus, alarmOn: state.alarmOn,
           reminderTime: state.reminderTime, soundOn: state.soundOn, compactGrid: state.compactGrid,
           isPro: state.isPro, shields: state.shields, spentXp: state.spentXp, bonusXp: state.bonusXp,
-          timerSessions: state.timerSessions, journal: state.journal, appPin: state.appPin, challenges: state.challenges
+          timerSessions: state.timerSessions, journal: state.journal, appPin: state.appPin, challenges: state.challenges, todos: state.todos, trackers: state.trackers, activeProfile: state.activeProfile
         }));
       } catch (_) {}
     }
@@ -720,7 +798,7 @@
     function isHabitDoneOn(habit, key) {
       const val = habit.logs[key];
       if (habit.type === 'quit') return (!habit.startDate || key >= habit.startDate) && val !== 'slip';
-      if (val === 'freeze') return true;
+      if (val === 'freeze' || val === 'swap') return true;
       const target = habit.target || 1;
       if (target > 1) return typeof val === 'number' ? val >= target : (val === true);
       return val === true;
@@ -952,7 +1030,7 @@
         const active = todayEntry.mood === btn.dataset.mood;
         btn.className = active
           ? 'mood-btn w-8 h-8 rounded-xl bg-teal-600 text-white text-base flex items-center justify-center ring-2 ring-teal-300 scale-110 transition-transform'
-          : 'mood-btn w-8 h-8 rounded-xl bg-slate-100 text-base flex items-center justify-center';
+          : `mood-btn w-7 h-7 rounded-lg text-sm flex items-center justify-center shrink-0 ${isDarkTheme() ? 'bg-slate-900/70' : 'bg-slate-100'}`;
       });
     }
 
@@ -973,7 +1051,7 @@
         btn.textContent = t.label;
         btn.className = active
           ? 'px-3 py-1 rounded-full bg-amber-500 text-white text-[11px] font-bold shrink-0 shadow-sm'
-          : 'theme-card px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-500 text-[11px] font-bold shrink-0';
+          : `px-3 py-1 rounded-full border text-[11px] font-bold shrink-0 ${isDarkTheme() ? 'bg-slate-900/70 border-slate-700 text-slate-300' : 'bg-white border-slate-200 text-slate-500'}`;
         btn.addEventListener('click', () => { state.timeFilter = t.id; renderAll(); });
         bar.appendChild(btn);
       });
@@ -1035,6 +1113,103 @@
       });
     }
 
+
+    function renderWeekStrip() {
+      const strip = document.getElementById('weekStripBar'); if (!strip) return;
+      strip.innerHTML = '';
+      const today = new Date(), todayIso = formatDateISO(today);
+      const dayOfWeek = today.getDay(); // 0=Sun..6=Sat
+      const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
+      const isDark = isDarkTheme();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(today); d.setDate(today.getDate() + mondayOffset + i);
+        const iso = formatDateISO(d);
+        const isFuture = iso > todayIso;
+        const isSel = iso === state.selectedDateKey;
+        const lbl = d.toLocaleDateString('en-US', { weekday: 'short' }).slice(0, 2);
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.disabled = isFuture;
+        btn.className = isSel
+          ? 'py-1.5 rounded-xl bg-teal-600 text-white flex flex-col items-center shadow-sm'
+          : (isFuture
+            ? 'py-1.5 rounded-xl opacity-35 flex flex-col items-center cursor-not-allowed'
+            : `py-1.5 rounded-xl flex flex-col items-center ${isDark ? 'bg-slate-900/60 text-slate-300' : 'bg-slate-100 text-slate-700'}`);
+        btn.innerHTML = `<span class="text-[9px] font-bold uppercase">${lbl}</span><span class="text-xs font-extrabold">${d.getDate()}</span>`;
+        if (!isFuture) btn.addEventListener('click', () => { state.selectedDateKey = iso; renderAll(); });
+        strip.appendChild(btn);
+      }
+    }
+
+    function renderTodos() {
+      const badge = document.getElementById('todoCountBadge');
+      const openCount = state.todos.filter(t => !t.done).length;
+      if (badge) badge.textContent = openCount;
+      const list = document.getElementById('todosList'); if (!list) return;
+      list.innerHTML = '';
+      const isDark = isDarkTheme();
+      const tMeta = THEME_META[state.theme] || THEME_META.light;
+      if (!state.todos.length) {
+        list.innerHTML = `<div class="rounded-2xl p-6 text-center border ${tMeta.card}"><p class="text-xs font-bold text-slate-400">No to-dos yet! Add a task above.</p></div>`;
+        return;
+      }
+      state.todos.forEach(td => {
+        const row = document.createElement('div');
+        row.className = `rounded-2xl p-3 border flex items-center justify-between gap-2 shadow-sm ${tMeta.card}`;
+        row.innerHTML = `<div class="flex items-center gap-2.5 min-w-0 flex-1"><button type="button" class="td-chk w-6 h-6 rounded-lg border-2 flex items-center justify-center text-xs font-bold shrink-0 ${td.done ? 'bg-teal-600 border-teal-600 text-white' : 'border-slate-400'}">${td.done ? '✓' : ''}</button><div class="min-w-0"><p class="text-xs font-bold truncate ${td.done ? 'line-through opacity-50' : ''}">${td.title}</p><p class="text-[10px] text-slate-400 font-semibold">${td.category || 'Personal'}</p></div></div><button type="button" class="td-del px-2 py-1 rounded-lg bg-rose-500/10 text-rose-500 text-[11px] font-bold shrink-0">✕</button>`;
+        row.querySelector('.td-chk').addEventListener('click', () => {
+          td.done = !td.done;
+          if (td.done) { state.bonusXp += 5; playCheckSound(true); showToast('☑️ +5 XP!'); }
+          else { state.bonusXp = Math.max(0, state.bonusXp - 5); playCheckSound(false); }
+          saveState(); renderTodos(); renderAll();
+        });
+        row.querySelector('.td-del').addEventListener('click', () => {
+          state.todos = state.todos.filter(x => x.id !== td.id);
+          saveState(); renderTodos();
+        });
+        list.appendChild(row);
+      });
+    }
+
+    function renderWeeklyMatrix() {
+      const box = document.getElementById('weeklyMatrixBox'); if (!box) return;
+      box.innerHTML = '';
+      const dates = getLastNDates(7);
+      const isDark = isDarkTheme();
+      const hdr = document.createElement('div');
+      hdr.className = 'grid grid-cols-[1fr_repeat(7,20px)] gap-1 items-center text-[9px] font-bold text-slate-400 pb-1';
+      hdr.innerHTML = '<span>Habit</span>' + dates.map(ds => `<span class="text-center">${new Date(ds + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'narrow' })}</span>`).join('');
+      box.appendChild(hdr);
+      state.habits.filter(h => !h.archived).forEach(h => {
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-[1fr_repeat(7,20px)] gap-1 items-center';
+        const dots = dates.map(ds => {
+          const ok = isHabitDoneOn(h, ds);
+          const col = h.logs[ds] === 'swap' ? '#f59e0b' : (h.logs[ds] === 'freeze' ? '#38bdf8' : (ok ? h.color : (isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0')));
+          return `<span class="w-4 h-4 rounded-[4px] mx-auto inline-block" style="background:${col}"></span>`;
+        }).join('');
+        row.innerHTML = `<span class="truncate font-bold text-[11px]">${h.icon} ${h.name}</span>${dots}`;
+        box.appendChild(row);
+      });
+    }
+
+    function renderTrackers() {
+      const todayKey = formatDateISO(new Date());
+      const cur = state.trackers[todayKey] || {};
+      const wi = document.getElementById('trkWeightInput'), si = document.getElementById('trkSpendInput'), li = document.getElementById('trkSleepInput');
+      if (wi) wi.value = cur.weight || '';
+      if (si) si.value = cur.spend || '';
+      if (li) li.value = cur.sleep || '';
+      const hist = document.getElementById('trackersHistoryList'); if (!hist) return;
+      hist.innerHTML = '';
+      const entries = Object.entries(state.trackers).sort((a, b) => b[0].localeCompare(a[0])).slice(0, 4);
+      entries.forEach(([dt, m]) => {
+        const div = document.createElement('div');
+        div.className = 'px-2.5 py-1.5 rounded-xl bg-slate-500/10 flex items-center justify-between font-semibold';
+        div.innerHTML = `<span>${dt}</span><span>${m.weight ? m.weight + 'kg ' : ''}${m.spend ? '• ₹' + m.spend + ' ' : ''}${m.sleep ? '• ' + m.sleep + 'h' : ''}</span>`;
+        hist.appendChild(div);
+      });
+    }
+
     function renderCategoryBar() {
       const bar = document.getElementById('categoryFilterBar');
       bar.innerHTML = '';
@@ -1045,7 +1220,7 @@
         btn.textContent = cat;
         btn.className = active
           ? 'px-3 py-1.5 rounded-full bg-teal-600 text-white text-xs font-bold shrink-0 shadow-sm'
-          : 'theme-card px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold shrink-0';
+          : `px-3 py-1.5 rounded-full border text-xs font-bold shrink-0 ${isDarkTheme() ? 'bg-slate-900/70 border-slate-700 text-slate-300' : 'bg-white border-slate-200 text-slate-600'}`;
         btn.addEventListener('click', () => { state.categoryFilter = cat; renderAll(); });
         bar.appendChild(btn);
       });
@@ -1111,7 +1286,7 @@
           const cell = document.createElement('div');
           cell.title = `${ds}: ${doneCount}/${activeH.length}`;
           cell.className = 'w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-[4px]';
-          if (ratio === 0) cell.style.backgroundColor = isDark ? '#1e293b' : '#e2e8f0';
+          if (ratio === 0) cell.style.backgroundColor = isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0';
           else if (ratio < 0.5) cell.style.backgroundColor = '#99f6e4';
           else if (ratio < 1) cell.style.backgroundColor = '#34d399';
           else cell.style.backgroundColor = '#0d9488';
@@ -1119,6 +1294,8 @@
         });
       }
 
+      renderWeeklyMatrix();
+      renderTrackers();
       renderChallenges();
 
       // 84-day breakdown
@@ -1163,6 +1340,8 @@
       const goalSel = document.getElementById('habitGoalSelect');
       const timeSel = document.getElementById('habitTimeSelect');
       const targetInp = document.getElementById('habitTargetInput');
+      const swapInp = document.getElementById('habitSwapInput');
+      const profSel = document.getElementById('habitProfileSelect');
       document.getElementById('quickTemplatesWrap').classList.toggle('hidden', Boolean(habit));
       if (habit) {
         state.editHabitId = habit.id;
@@ -1174,6 +1353,8 @@
         goalSel.value = String(habit.weeklyGoal || 7);
         timeSel.value = habit.timeSlot || 'Anytime';
         targetInp.value = String(habit.target || 1);
+        swapInp.value = habit.swapName || '';
+        profSel.value = habit.profile || 'All';
         state.newHabitType = habit.type || 'build';
         state.newIcon = habit.icon;
         state.newColor = habit.color;
@@ -1187,6 +1368,8 @@
         goalSel.value = '7';
         timeSel.value = 'Anytime';
         targetInp.value = '1';
+        swapInp.value = '';
+        profSel.value = 'All';
         state.newHabitType = 'build';
       }
       updateHabitTypeUI();
@@ -1196,7 +1379,7 @@
     }
 
     function renderAll() {
-      const todayKey = formatDateISO(new Date()), dates = getLastNDates(state.compactGrid ? 42 : 84), isDark = isDarkTheme();
+      const todayKey = state.selectedDateKey || formatDateISO(new Date()), dates = getLastNDates(state.compactGrid ? 42 : 84), isDark = isDarkTheme();
       const activeHabits = state.habits.filter(h => !h.archived);
       let todayDone = 0;
       activeHabits.forEach(h => { if (isHabitDoneOn(h, todayKey)) todayDone++; });
@@ -1209,6 +1392,18 @@
       document.getElementById('xpLevelBadge').textContent = `Lv${lv} • ${xp}XP`;
       document.getElementById('shieldBadgeBtn').textContent = `❄️${state.shields}`;
 
+      renderWeekStrip();
+      renderTodos();
+      const psel = document.getElementById('profileSelect'); if (psel) psel.value = state.activeProfile || 'Normal';
+      const isDaily = state.subTab !== 'todos';
+      const hcEl = document.getElementById('habitsContainer'), tdEl = document.getElementById('todosSection');
+      if (hcEl) hcEl.classList.toggle('hidden', !isDaily);
+      if (tdEl) tdEl.classList.toggle('hidden', isDaily);
+      const sdBtn = document.getElementById('subTabDailyBtn'), stBtn = document.getElementById('subTabTodoBtn');
+      if (sdBtn && stBtn) {
+        sdBtn.className = isDaily ? 'px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-extrabold' : 'px-2.5 py-1 rounded-lg text-slate-600 text-[11px] font-extrabold';
+        stBtn.className = !isDaily ? 'px-2.5 py-1 rounded-lg bg-teal-600 text-white text-[11px] font-extrabold' : 'px-2.5 py-1 rounded-lg text-slate-600 text-[11px] font-extrabold';
+      }
       renderMoodBar();
       renderCategoryBar();
       renderTimeBar();
@@ -1218,7 +1413,8 @@
         const searchMatch = h.name.toLowerCase().includes(state.search.toLowerCase());
         const catMatch = state.categoryFilter === 'All' || (h.category || 'Health') === state.categoryFilter;
         const timeMatch = state.timeFilter === 'All' || (h.timeSlot || 'Anytime') === state.timeFilter;
-        return archMatch && searchMatch && catMatch && timeMatch;
+        const profMatch = !h.profile || h.profile === 'All' || state.activeProfile === 'Normal' || h.profile === state.activeProfile;
+        return archMatch && searchMatch && catMatch && timeMatch && profMatch;
       });
 
       const container = document.getElementById('habitsContainer'); container.innerHTML = '';
@@ -1231,7 +1427,8 @@
         const isQuit = habit.type === 'quit';
         const slippedToday = habit.logs[todayKey] === 'slip';
         const shieldedToday = habit.logs[todayKey] === 'freeze';
-        const doneToday = isHabitDoneOn(habit, todayKey) && !shieldedToday;
+        const swappedToday = habit.logs[todayKey] === 'swap';
+        const doneToday = isHabitDoneOn(habit, todayKey) && !shieldedToday && !swappedToday;
         const streak = computeStreak(habit.logs, habit), total = Object.values(habit.logs).filter(v => v === true).length;
         const wkDone = getWeeklyCount(habit), wkGoal = habit.weeklyGoal || 7;
         const cueTxt = habit.cue ? ` • ${habit.cue}` : '';
@@ -1247,11 +1444,12 @@
         top.querySelector('.edit-habit-trigger').addEventListener('click', () => openHabitModal(habit));
 
         const checkBtn = document.createElement('button'); checkBtn.type = 'button';
-        checkBtn.className = `px-3 py-2 rounded-xl font-bold text-xs shrink-0 whitespace-nowrap ${doneToday || shieldedToday || slippedToday ? 'text-white shadow-sm' : (isDark ? 'bg-slate-700 text-slate-200' : 'bg-slate-100 text-slate-700')}`;
+        checkBtn.className = `px-3 py-2 rounded-xl font-bold text-xs shrink-0 whitespace-nowrap ${doneToday || shieldedToday || swappedToday || slippedToday ? 'text-white shadow-sm' : (isDark ? 'bg-slate-700 text-slate-200' : 'bg-slate-100 text-slate-700')}`;
         if (slippedToday) checkBtn.style.backgroundColor = '#f43f5e';
         else if (shieldedToday) checkBtn.style.backgroundColor = '#0284c7';
+        else if (swappedToday) checkBtn.style.backgroundColor = '#f59e0b';
         else if (doneToday) checkBtn.style.backgroundColor = habit.color;
-        checkBtn.textContent = isQuit ? (slippedToday ? '⚠️ Slipped' : '🛡️ Clean') : (shieldedToday ? '❄️ Rest' : (hTarget > 1 ? (doneToday ? `✓ ${todayCount}/${hTarget}` : `+1 (${todayCount}/${hTarget})`) : (doneToday ? '✓ Done' : 'Check')));
+        checkBtn.textContent = isQuit ? (slippedToday ? '⚠️ Slipped' : '🛡️ Clean') : (swappedToday ? '🔄 Swapped' : (shieldedToday ? '❄️ Rest' : (hTarget > 1 ? (doneToday ? `✓ ${todayCount}/${hTarget}` : `+1 (${todayCount}/${hTarget})`) : (doneToday ? '✓ Done' : 'Check'))));
         checkBtn.addEventListener('click', () => {
           if (isQuit) {
             if (habit.logs[todayKey] === 'slip') { delete habit.logs[todayKey]; playCheckSound(true); showToast('🛡️ Clean streak restored!'); }
@@ -1289,16 +1487,22 @@
         const calBtn = document.createElement('button'); calBtn.type = 'button'; calBtn.className = pillCls; calBtn.textContent = '📅 History'; calBtn.addEventListener('click', () => openCalendar(habit.id));
         const shareBtn = document.createElement('button'); shareBtn.type = 'button'; shareBtn.className = pillCls; shareBtn.textContent = '📤 Share'; shareBtn.addEventListener('click', () => shareHabitCard(habit));
         const archBtn = document.createElement('button'); archBtn.type = 'button'; archBtn.className = pillCls; archBtn.textContent = habit.archived ? '♻️ Restore' : '📦 Archive'; archBtn.addEventListener('click', () => { habit.archived = !habit.archived; saveState(); renderAll(); updateSettingsLabels(); showToast(habit.archived ? 'Archived' : 'Restored'); });
-        actionRow.append(timerBtn, calBtn, shareBtn, archBtn);
+        const swapBtn = document.createElement('button'); swapBtn.type = 'button'; swapBtn.className = pillCls; swapBtn.textContent = habit.swapName ? `🔄 ${habit.swapName}` : '🔄 Swap';
+        swapBtn.addEventListener('click', () => {
+          if (habit.logs[todayKey] === 'swap') { delete habit.logs[todayKey]; playCheckSound(false); }
+          else { habit.logs[todayKey] = 'swap'; playCheckSound(true); showToast(`🔄 Completed via ${habit.swapName || 'Backup Habit'}!`); }
+          saveState(); renderAll();
+        });
+        actionRow.append(timerBtn, swapBtn, calBtn, shareBtn, archBtn);
         card.appendChild(actionRow);
 
         const grid = document.createElement('div'); grid.className = 'grid grid-flow-col grid-rows-7 gap-1.5 overflow-x-auto pb-1';
         dates.forEach(dStr => {
           const cell = document.createElement('button'); cell.type = 'button';
           const val = habit.logs[dStr];
-          cell.className = 'tile-cell w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-[4px]';
+          cell.className = 'tile-cell w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-[4px] border border-black/5 dark:border-white/5';
           const isCleanQuit = isQuit && (!habit.startDate || dStr >= habit.startDate) && val !== 'slip';
-          cell.style.backgroundColor = val === 'slip' ? '#f43f5e' : (val === 'freeze' ? '#38bdf8' : (val === true || isCleanQuit ? habit.color : (isDark ? '#1e293b' : '#e2e8f0')));
+          cell.style.backgroundColor = val === 'slip' ? '#f43f5e' : (val === 'freeze' ? '#38bdf8' : (val === 'swap' ? '#f59e0b' : (isHabitDoneOn(habit, dStr) || isCleanQuit ? habit.color : (isDark ? 'rgba(255,255,255,0.12)' : '#e2e8f0'))));
           cell.addEventListener('click', () => {
             if (habit.logs[dStr]) {
               if (habit.logs[dStr] === 'freeze') state.shields++;
@@ -1612,7 +1816,7 @@
       document.getElementById('setReorderBtn').addEventListener('click', () => { renderReorderList(); document.getElementById('reorderModal').classList.remove('hidden'); });
       document.getElementById('closeReorderBtn').addEventListener('click', () => document.getElementById('reorderModal').classList.add('hidden'));
 
-      document.getElementById('setWhatsNewBtn').addEventListener('click', () => showInfoModal("What's New 📰", '<p><b>Version 3.2:</b> Added Counter Habits (e.g. 0/8 glasses), Morning/Afternoon/Evening Routine Slots, 21-Day &amp; 30-Day Challenges with PNG Certificates, Native Background Alarms, 5 Display Themes, Focus Timer, Streak Shields, Heatmap &amp; PIN Lock.</p>'));
+      document.getElementById('setWhatsNewBtn').addEventListener('click', () => showInfoModal("What's New 📰", '<p><b>Version 4.0:</b> Added 7-Day Week Strip, Daily To-Dos, Substitute Habits (Swap), 5 Scenario Profiles (Normal/Vacation/Low Energy/Exam/Night Shift), Life Trackers (Weight/Spending/Sleep), Weekly Matrix Table, Counter Habits, Routine Slots, Challenges, Focus Timer, Streak Shields &amp; 5 Themes.</p>'));
       document.getElementById('setFeedbackBtn').addEventListener('click', () => showInfoModal('Send Feedback ✉️', '<p>Love Routine Practice or want a new feature? Leave a review or message us on the Google Play Store listing page!</p>'));
       document.getElementById('openPrivacyBtn').addEventListener('click', () => showInfoModal('Privacy Policy 🔒', '<p>Routine Practice stores your name, habits, notes, and check-ins exclusively on your device. Zero personal data is sent to external servers.</p>'));
       document.getElementById('setTermsBtn').addEventListener('click', () => showInfoModal('Terms Of Service §', '<p>Routine Practice is a personal productivity tool provided as-is. Subscriptions and lifetime passes are managed securely through Google Play Billing.</p>'));
@@ -1658,12 +1862,14 @@
         const timeSlot = document.getElementById('habitTimeSelect').value || 'Anytime';
         const target = Math.max(1, Math.min(50, parseInt(document.getElementById('habitTargetInput').value, 10) || 1));
         const cue = document.getElementById('habitCueInput').value.trim();
+        const swapName = document.getElementById('habitSwapInput').value.trim();
+        const profile = document.getElementById('habitProfileSelect').value || 'All';
         if (state.editHabitId) {
           const h = state.habits.find(x => x.id === state.editHabitId);
-          if (h) { h.name = name; h.note = noteInput.value.trim(); h.cue = cue; h.category = category; h.weeklyGoal = weeklyGoal; h.timeSlot = timeSlot; h.target = target; h.type = state.newHabitType; if (!h.startDate) h.startDate = formatDateISO(new Date()); h.icon = state.newIcon; h.color = state.newColor; }
+          if (h) { h.name = name; h.note = noteInput.value.trim(); h.cue = cue; h.swapName = swapName; h.profile = profile; h.category = category; h.weeklyGoal = weeklyGoal; h.timeSlot = timeSlot; h.target = target; h.type = state.newHabitType; if (!h.startDate) h.startDate = formatDateISO(new Date()); h.icon = state.newIcon; h.color = state.newColor; }
           showToast('Habit updated!');
         } else {
-          state.habits.unshift({ id: 'h_' + Date.now(), name, note: noteInput.value.trim(), cue, category, weeklyGoal, timeSlot, target, type: state.newHabitType, startDate: formatDateISO(new Date()), icon: state.newIcon, color: state.newColor, archived: false, logs: {} });
+          state.habits.unshift({ id: 'h_' + Date.now(), name, note: noteInput.value.trim(), cue, swapName, profile, category, weeklyGoal, timeSlot, target, type: state.newHabitType, startDate: formatDateISO(new Date()), icon: state.newIcon, color: state.newColor, archived: false, logs: {} });
           playCheckSound(true); showToast(`${state.newIcon} Added!`);
         }
         saveState(); modal.classList.add('hidden'); renderAll();
@@ -1737,6 +1943,32 @@
         showToast('Ready for Play Store SKU: ' + item.sku);
       });
 
+      
+      // v4.0 Events: Profile Switcher, Daily/To-Dos Sub-Tabs, Add To-Do, Save Life Trackers
+      document.getElementById('profileSelect').addEventListener('change', e => {
+        state.activeProfile = e.target.value; saveState(); renderAll();
+        showToast(`Mode: ${state.activeProfile}`);
+      });
+      document.getElementById('subTabDailyBtn').addEventListener('click', () => { state.subTab = 'daily'; renderAll(); });
+      document.getElementById('subTabTodoBtn').addEventListener('click', () => { state.subTab = 'todos'; renderAll(); });
+      function handleAddTodo() {
+        const inp = document.getElementById('todoTitleInput');
+        const title = inp.value.trim(); if (!title) return;
+        state.todos.unshift({ id: 'td_' + Date.now(), title, category: document.getElementById('todoCatSelect').value, done: false });
+        inp.value = ''; saveState(); renderTodos(); showToast('☑️ To-Do added!');
+      }
+      document.getElementById('addTodoBtn').addEventListener('click', handleAddTodo);
+      document.getElementById('todoTitleInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); handleAddTodo(); } });
+      document.getElementById('saveTrackersBtn').addEventListener('click', () => {
+        const k = formatDateISO(new Date());
+        state.trackers[k] = {
+          weight: document.getElementById('trkWeightInput').value.trim(),
+          spend: document.getElementById('trkSpendInput').value.trim(),
+          sleep: document.getElementById('trkSleepInput').value.trim()
+        };
+        saveState(); renderTrackers(); showToast('📌 Metrics saved!');
+      });
+
       // Smart Step-by-Step Back Navigation (Prevents Accidental Exit)
       let lastBackPress = 0;
       const MODAL_IDS = [
@@ -1771,6 +2003,13 @@
         if (state.activeTab !== 'habits') {
           switchTab('habits', true);
           return true;
+        }
+        // 3b. Step back from To-Dos sub-tab or past week-strip date
+        if (state.subTab === 'todos') {
+          state.subTab = 'daily'; renderAll(); return true;
+        }
+        if (state.selectedDateKey && state.selectedDateKey !== formatDateISO(new Date())) {
+          state.selectedDateKey = formatDateISO(new Date()); renderAll(); return true;
         }
         // 4. Clear active filters on Today screen before exiting
         if (state.showArchived || state.categoryFilter !== 'All' || state.timeFilter !== 'All' || state.search) {
