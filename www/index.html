@@ -422,7 +422,7 @@
             <span class="text-xs text-slate-400">›</span>
           </button>
         </div>
-        <p class="text-center text-[11px] text-slate-400 pt-2">Routine Practice 4.1 (Build 412)</p>
+        <p class="text-center text-[11px] text-slate-400 pt-2">Routine Practice 4.1 (Build 413)</p>
       </div>
     </section>
   </main>
@@ -2030,30 +2030,62 @@
       if (storyModalBg) storyModalBg.addEventListener('click', (e) => { if (e.target === storyModalBg) storyModalBg.classList.add('hidden'); });
       const storyShareBtn = document.getElementById('storyShareNativeBtn');
       if (storyShareBtn) storyShareBtn.addEventListener('click', async () => {
+        if (!_lastStoryDataUrl) return;
         try {
-          if (!_lastStoryDataUrl) return;
+          const cap = window.Capacitor && window.Capacitor.Plugins;
+          if (cap && cap.Filesystem && cap.Share) {
+            const base64 = _lastStoryDataUrl.split(',')[1];
+            const written = await cap.Filesystem.writeFile({
+              path: _lastStoryFileName,
+              data: base64,
+              directory: 'CACHE'
+            });
+            await cap.Share.share({
+              title: 'My 2027 Routine Practice Streak',
+              text: 'Tracking my daily habits with Routine Practice! Free on Google Play: https://play.google.com/store/apps/details?id=com.routinepractice.app',
+              url: written.uri,
+              dialogTitle: 'Share your Streak Story'
+            });
+            return;
+          }
+        } catch (e) {
+          if (e && /cancel/i.test(String(e.message || e))) return;
+        }
+        try {
           const res = await fetch(_lastStoryDataUrl);
           const blob = await res.blob();
           const file = new File([blob], _lastStoryFileName, { type: 'image/png' });
           if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            await navigator.share({ files: [file], title: 'My Routine Practice Streak', text: 'Tracking my daily habits with Routine Practice! Free on Google Play.' });
-            return;
-          }
-          if (navigator.share) {
-            await navigator.share({ title: 'My Routine Practice Streak', text: 'Tracking my daily habits with Routine Practice! https://play.google.com/store/apps/details?id=com.routinepractice.app' });
+            await navigator.share({ files: [file], title: 'My Routine Practice Streak' });
             return;
           }
         } catch (_) {}
-        showToast('Take a quick screenshot of this card to share 📸');
+        showToast('Could not open Share sheet — please try Save Image');
       });
       const storyDlBtn = document.getElementById('storyDownloadBtn');
-      if (storyDlBtn) storyDlBtn.addEventListener('click', () => {
+      if (storyDlBtn) storyDlBtn.addEventListener('click', async () => {
         if (!_lastStoryDataUrl) return;
+        try {
+          const cap = window.Capacitor && window.Capacitor.Plugins;
+          if (cap && cap.Filesystem) {
+            const base64 = _lastStoryDataUrl.split(',')[1];
+            await cap.Filesystem.writeFile({
+              path: `RoutinePractice/${_lastStoryFileName}`,
+              data: base64,
+              directory: 'DOCUMENTS',
+              recursive: true
+            });
+            showToast('Saved! Open Files → Documents → RoutinePractice 📁');
+            return;
+          }
+        } catch (e) {
+          // fallback below
+        }
         const a = document.createElement('a');
         a.href = _lastStoryDataUrl;
         a.download = _lastStoryFileName;
         a.click();
-        showToast('If not in Downloads, take a screenshot of this card 📸');
+        showToast('Saved in browser Downloads 📁');
       });
       const rescueToggle = document.getElementById('toggleStreakRescueBtn');
       if (rescueToggle) rescueToggle.addEventListener('click', () => {
@@ -2387,7 +2419,7 @@
       <div class="w-full max-h-[68vh] rounded-3xl overflow-hidden shadow-2xl border border-white/15 bg-slate-900 flex items-center justify-center">
         <img id="storyPreviewImg" src="" alt="Routine Practice Story Card" class="max-h-[68vh] w-auto object-contain" />
       </div>
-      <p class="text-[11px] text-slate-300 text-center">Long-press the card or tap <b>Share</b> / take a screenshot to post on Instagram &amp; WhatsApp!</p>
+      <p class="text-[11px] text-slate-300 text-center">Clean 1080×1920 image — no phone status bar!</p>
       <div class="w-full grid grid-cols-2 gap-2">
         <button id="storyShareNativeBtn" type="button" class="py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-xs shadow-lg">📤 Share Story</button>
         <button id="storyDownloadBtn" type="button" class="py-2.5 rounded-xl bg-white/15 text-white font-bold text-xs border border-white/20">⬇️ Save Image</button>
